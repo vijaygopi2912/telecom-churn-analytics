@@ -1,0 +1,109 @@
+{
+  "validation_log_loss": {
+    "Logistic regression": 0.2464380819555103,
+    "Boosted trees": 0.2511038130181835
+  },
+  "chosen_model": "Logistic regression",
+  "train_rows": 15484,
+  "train_leave_rate": 0.07323688969258589,
+  "test_customers": 3889,
+  "test_leavers": 276,
+  "test_leave_rate": 0.07096940087426074,
+  "mean_predicted_risk": 0.07214806734790676,
+  "roc_auc": {
+    "model": 0.6063199717605908,
+    "baseline": 0.588235618559389
+  },
+  "average_precision": {
+    "model": 0.10614669200435134,
+    "baseline": 0.09169169347015525
+  },
+  "brier": {
+    "model": 0.0653551709057619,
+    "baseline": 0.06548993453845849,
+    "same_risk_for_all": 0.06593788651935045
+  },
+  "budget_customers": 333,
+  "precision_at_budget": {
+    "model": 0.11411411411411411,
+    "baseline": 0.11607761607761607,
+    "random": 0.07096940087426074
+  },
+  "strategies_at_assumed_success": {
+    "Value, stop at break-even": {
+      "strategy": "Value, stop at break-even",
+      "success_rate": 0.2,
+      "customers_contacted": 76,
+      "spend_aed": 4560,
+      "leavers_reached": 4.0,
+      "expected_net_aed": 912.35,
+      "backtest_net_aed": -3125.76
+    },
+    "Value, spend full budget": {
+      "strategy": "Value, spend full budget",
+      "success_rate": 0.2,
+      "customers_contacted": 333,
+      "spend_aed": 19980,
+      "leavers_reached": 31.0,
+      "expected_net_aed": -2203.19,
+      "backtest_net_aed": -4832.64
+    },
+    "Risk alone": {
+      "strategy": "Risk alone",
+      "success_rate": 0.2,
+      "customers_contacted": 333,
+      "spend_aed": 19980,
+      "leavers_reached": 38.0,
+      "expected_net_aed": -7616.92,
+      "backtest_net_aed": -10962.72
+    },
+    "Random": {
+      "strategy": "Random",
+      "success_rate": 0.2,
+      "customers_contacted": 333,
+      "spend_aed": 19980,
+      "leavers_reached": 23.63,
+      "expected_net_aed": -13161.12,
+      "backtest_net_aed": -13028.99
+    }
+  },
+  "break_even_success_rate": {
+    "value_full": 0.26380834680102677,
+    "risk": 0.4431491536250398,
+    "random": 0.5748808552405955
+  },
+  "break_even_offer_cost_aed": 45.48756756756756,
+  "simple_rule_value_full_net_aed": -5906.880000000001,
+  "leavers_model_expected_in_stop_list": 9.758825631853739,
+  "fair_test_customers_per_group": 1930,
+  "bootstrap_95": {
+    "value": [
+      -4621.44,
+      -1570.044
+    ],
+    "value_full": [
+      -9571.716,
+      1340.676
+    ],
+    "risk": [
+      -13612.32,
+      -7807.464
+    ],
+    "value_minus_risk": [
+      4938.048,
+      10389.228
+    ],
+    "value_full_minus_risk": [
+      1320.48,
+      11731.824
+    ],
+    "break_even_value_full": [
+      0.1874,
+      0.3839
+    ],
+    "precision_model": [
+      0.0811,
+      0.1532
+    ]
+  }
+}

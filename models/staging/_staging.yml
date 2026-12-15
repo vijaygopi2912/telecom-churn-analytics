@@ -1,0 +1,53 @@
+version: 2
+models:
+  - name: stg_customers
+    description: One row per customer. Impossible dates are repaired from bills and flagged.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: signup_date
+        data_tests: [not_null]
+      - name: emirate
+        data_tests: [not_null]
+      - name: contract_type
+        data_tests:
+          - accepted_values: {arguments: {values: ["Monthly", "12-month"]}}
+  - name: stg_plans
+    description: One row per plan, with its monthly fee in AED.
+    columns:
+      - name: plan_id
+        data_tests: [unique, not_null]
+  - name: stg_bills
+    description: One row per bill. Some bills are missing from the source.
+    columns:
+      - name: bill_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_customers'), field: customer_id}}
+      - name: plan_id
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_plans'), field: plan_id}}
+  - name: stg_payments
+    description: One row per paid bill. An unpaid bill has no row.
+    columns:
+      - name: bill_id
+        data_tests:
+          - unique
+          - relationships: {arguments: {to: ref('stg_bills'), field: bill_id}}
+  - name: stg_usage
+    description: One row per customer per month of data, voice and outage minutes.
+    columns:
+      - name: customer_id
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_customers'), field: customer_id}}
+  - name: stg_complaints
+    description: One row per complaint. An impossible resolved date becomes unknown.
+    columns:
+      - name: complaint_id
+        data_tests: [unique, not_null]
+  - name: stg_offers
+    description: One row per past retention offer. These were not sent at random.
+    columns:
+      - name: offer_id
+        data_tests: [unique, not_null]

@@ -1,0 +1,12 @@
+feature,odds_ratio_per_sd
+is_monthly,1.422
+renewal_next_3m,1.275
+complaints_3m,1.18
+late_bills_3m,1.036
+mrr_aed,1.022
+is_manual_pay,0.981
+is_home,0.967
+data_use_change,0.952
+outage_minutes_3m,0.941
+offer_accepted_3m,0.937
+tenure_months,0.76
