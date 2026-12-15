@@ -29,6 +29,14 @@ With both lists at 333 customers, value beats risk alone by AED 6,130 (95% range
 
 **The churn model is modest.** It scores 0.61 on ROC AUC, where 0.5 is guessing. Of the 333 customers it ranks riskiest, 11.4% left, against 7.1% for random contact. A simple rule using contract type and time as a customer does just as well (11.6%). Most of the gain comes from adding the customer's fee to the ranking, not from machine learning.
 
+## Dashboard
+
+Two pages in Power BI: [powerbi/telecom_churn.pbix](powerbi/telecom_churn.pbix). All data is simulated.
+
+![Dashboard page 1: what happened to revenue](docs/images/powerbi_page1.png)
+
+![Dashboard page 2: who should we contact](docs/images/powerbi_page2.png)
+
 ## Assumptions
 
 I set these before seeing any result and did not change them afterwards.
@@ -81,7 +89,7 @@ On Mac or Linux, use `.venv/bin/python`. The last command simulates the data, bu
 | [docs/business-summary.md](docs/business-summary.md) | One page for a manager |
 | [docs/interview-prep.md](docs/interview-prep.md) | Likely questions and answers |
 | [outputs/retention_budget_what_if.xlsx](outputs/retention_budget_what_if.xlsx) | Change the budget, cost or success rate and see the result |
-| [powerbi/dashboard-guide.md](powerbi/dashboard-guide.md) | Steps to build the two-page dashboard. It is not built yet |
+| [powerbi/dashboard-guide.md](powerbi/dashboard-guide.md) | Steps to rebuild the two-page dashboard |
 | [snowflake/setup-guide.md](snowflake/setup-guide.md) | How to run the SQL on Snowflake. Not yet run there |
 
 ## Limits

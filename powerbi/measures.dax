@@ -1,6 +1,6 @@
-// DAX measures. In Power BI: Home > Enter data > Load an empty table called "Measures",
+// DAX measures. In Power BI: Home > Enter data > Load an empty table called "KeyMeasures",
 // then New measure, and paste one block at a time.
-// Not yet run in Power BI. All data is simulated.
+// All data is simulated.
 
 // --- Page 1: what happened ---
 
