@@ -1,6 +1,6 @@
 # Build the Power BI dashboard
 
-The dashboard **is not built yet**. These steps make two pages from the CSV files in [data](data), using the measures in [measures.dax](measures.dax). The steps and measures have not been run in Power BI. All data is simulated.
+The finished dashboard is [telecom_churn.pbix](telecom_churn.pbix). To refresh it on another computer, choose **Transform data > Edit parameters** and set `DataFolder` to your own copy of `powerbi\data`. The steps below rebuild it by hand. They use the CSV files in [data](data) and the measures in [measures.dax](measures.dax). All data is simulated.
 
 ## 1. Load the files
 
@@ -25,7 +25,7 @@ flowchart LR
 
 ## 3. Add the measures
 
-Choose **Home > Enter data**, name the empty table `Measures`, and load it. Then add each block from `measures.dax` with **New measure**. Format rates as percentages.
+Choose **Home > Enter data**, name the empty table `KeyMeasures`, and load it. Power BI does not allow a table called `Measures`. Then add each block from `measures.dax` with **New measure**. Format rates as percentages.
 
 ## 4. Page 1: What happened to revenue?
 
