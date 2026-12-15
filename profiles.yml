@@ -1,0 +1,8 @@
+# Local profile: a single DuckDB file, no server and no password.
+telecom_churn:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: data/telecom.duckdb
+      threads: 1

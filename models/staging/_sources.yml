@@ -1,0 +1,15 @@
+version: 2
+sources:
+  - name: raw
+    description: Simulated files written by src/generate_data.py. Every column arrives as text and is typed in staging.
+    config:
+      # Used by DuckDB only. On Snowflake the same source names point at tables in the RAW schema.
+      external_location: "read_csv('data/raw/{name}.csv', header = true, all_varchar = true)"
+    tables:
+      - name: customers
+      - name: plans
+      - name: bills
+      - name: payments
+      - name: usage
+      - name: complaints
+      - name: offers

@@ -1,0 +1,27 @@
+version: 2
+models:
+  - name: mart_monthly_revenue
+    description: One row per month. Opening balance, movements and closing balance in AED.
+    columns:
+      - name: month_start
+        data_tests: [unique, not_null]
+      - name: customer_churn_rate
+        description: Customers lost in the month divided by customers active at the start of the month.
+      - name: revenue_churn_rate
+        description: Recurring revenue lost to leavers in the month divided by recurring revenue at the start of the month.
+  - name: mart_cohort_retention
+    description: One row per joining month and months since joining.
+    columns:
+      - name: retention_rate
+        description: Share of the joining group still active at the end of that month.
+        data_tests: [not_null]
+  - name: mart_customer_month
+    description: Slim customer-month table for Power BI.
+    columns:
+      - name: left_next_month
+        description: 1 if the customer left in the following month. Empty for the last month, where it is unknown.
+  - name: mart_data_quality
+    description: One row per cleaning rule, with the number of rows affected.
+    columns:
+      - name: issue
+        data_tests: [unique, not_null]

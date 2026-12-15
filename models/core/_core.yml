@@ -1,0 +1,38 @@
+version: 2
+models:
+  - name: dim_customer
+    description: One row per customer, with joining and leaving dates.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: dim_month
+    description: One row per month in the extract.
+    columns:
+      - name: month_start
+        data_tests: [unique, not_null]
+  - name: fct_customer_month
+    description: One row per customer per month in which they were active on the last day.
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_customer'), field: customer_id}}
+      - name: mrr_aed
+        description: Monthly recurring revenue. The plan's monthly fee, without one-off extras. Uses the last known plan if a bill is missing.
+        data_tests: [not_null]
+      - name: data_gb
+        data_tests: [not_null]
+      - name: tenure_months
+        description: Calendar months since the customer joined.
+        data_tests: [not_null]
+  - name: fct_mrr_movement
+    description: One row per customer per month, with the change in recurring revenue since the month before.
+    columns:
+      - name: movement_type
+        data_tests:
+          - accepted_values: {arguments: {values: ["New", "Upgrade", "Downgrade", "Lost", "No change"]}}
+  - name: fct_churn_snapshot
+    description: Model input. What was known at a month end, plus whether the customer left in the next three months.
+    columns:
+      - name: left_next_3m
+        description: 1 if the customer cancelled in the three months after the snapshot, 0 if not, empty if not yet known.

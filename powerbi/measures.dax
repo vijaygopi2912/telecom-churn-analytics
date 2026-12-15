@@ -1,0 +1,43 @@
+// DAX measures. In Power BI: Home > Enter data > Load an empty table called "Measures",
+// then New measure, and paste one block at a time.
+// Not yet run in Power BI. All data is simulated.
+
+// --- Page 1: what happened ---
+
+MRR AED = SUM ( mart_customer_month[mrr_aed] )
+
+Active Customers = DISTINCTCOUNT ( mart_customer_month[customer_id] )
+
+Closing MRR AED =
+CALCULATE ( [MRR AED], LASTDATE ( dim_month[month_start] ) )
+
+New MRR AED = SUM ( mart_monthly_revenue[new_mrr_aed] )
+
+Lost MRR AED = SUM ( mart_monthly_revenue[lost_mrr_aed] )
+
+// Average of the monthly rates for the months on screen
+Monthly Churn Rate = AVERAGE ( mart_monthly_revenue[customer_churn_rate] )
+
+// Works by plan or contract: share of customers who left in the following month
+Left Next Month Rate = AVERAGE ( mart_customer_month[left_next_month] )
+
+Retention Rate =
+DIVIDE ( SUM ( mart_cohort_retention[active_customers] ), SUM ( mart_cohort_retention[cohort_customers] ) )
+
+// --- Page 2: who to contact ---
+
+Customers Scored = COUNTROWS ( retention_targets )
+
+Offer Success Rate = SELECTEDVALUE ( strategy_results[success_rate], 0.2 )
+
+Net Value AED =
+VAR ChosenRate = [Offer Success Rate]
+RETURN
+    CALCULATE ( SUM ( strategy_results[backtest_net_aed] ), strategy_results[success_rate] = ChosenRate )
+
+Customers To Contact = SUM ( retention_targets[contact] )
+
+Contact List Expected Net AED =
+CALCULATE ( SUM ( retention_targets[expected_net_aed] ), retention_targets[contact] = 1 )
+
+Actual Leaver Rate = AVERAGE ( retention_targets[left_oct_dec] )
