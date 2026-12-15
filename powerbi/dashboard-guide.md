@@ -28,6 +28,7 @@ With nothing chosen, you should see:
 | Revenue lost, AED | -217,259 |
 | 76 calls at 20%: expected, AED | 912 |
 | 76 calls at 20%: when tested, AED | -3,126 |
+| Four ways to choose who to call, AED | -3,126 / -4,833 / -10,963 / -13,029 |
 
 ## Refresh it on another computer
 
