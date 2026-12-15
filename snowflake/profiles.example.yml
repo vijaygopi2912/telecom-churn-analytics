@@ -1,0 +1,15 @@
+# EXAMPLE ONLY. This project has not been run on Snowflake.
+# Copy to %USERPROFILE%\.dbt\profiles.yml. Keep real values in environment variables, never in Git.
+telecom_churn:
+  target: snowflake
+  outputs:
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
+      database: TELECOM
+      schema: ANALYTICS
+      threads: 4
