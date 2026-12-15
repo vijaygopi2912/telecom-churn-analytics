@@ -41,3 +41,105 @@ Contact List Expected Net AED =
 CALCULATE ( SUM ( retention_targets[expected_net_aed] ), retention_targets[contact] = 1 )
 
 Actual Leaver Rate = AVERAGE ( retention_targets[left_oct_dec] )
+
+// --- Dashboard text and tools ---
+
+Revenue Headline =
+"New customers replaced " & FORMAT ( DIVIDE ( [New MRR AED], - [Lost MRR AED] ), "0%" ) & " of the revenue that left"
+
+New Minus Lost AED = [New MRR AED] + [Lost MRR AED]
+
+New Minus Lost Text = "New minus lost: " & FORMAT ( [New Minus Lost AED], "+#,0;-#,0" )
+
+Customers Lost = SUM ( mart_monthly_revenue[lost_customers] )
+
+Customers Lost Text = FORMAT ( [Customers Lost], "#,0" ) & " customers left"
+
+Customers Joined Text = FORMAT ( SUM ( mart_monthly_revenue[new_customers] ), "#,0" ) & " customers joined"
+
+Active At Close Text =
+FORMAT ( CALCULATE ( [Active Customers], LASTDATE ( dim_month[month_start] ) ), "#,0" ) & " active customers"
+
+// Page 2: compares the chosen group with all customers
+Leavers = SUM ( mart_customer_month[left_next_month] )
+
+Everyone Left Next Month Rate =
+CALCULATE ( [Left Next Month Rate], REMOVEFILTERS ( dim_customer ), REMOVEFILTERS ( mart_customer_month ) )
+
+Compared With Everyone = DIVIDE ( [Left Next Month Rate], [Everyone Left Next Month Rate] )
+
+Leaver Headline =
+VAR Ratio = [Compared With Everyone]
+RETURN
+    SWITCH (
+        TRUE (),
+        NOT ( ISFILTERED ( dim_customer ) || ISFILTERED ( mart_customer_month ) ),
+            "About " & FORMAT ( [Left Next Month Rate] * 1000, "0" ) & " of every 1,000 customers leave each month",
+        Ratio >= 1.05, "This group leaves " & FORMAT ( Ratio, "0.0" ) & " times as often as everyone",
+        Ratio <= 0.95, "This group leaves less often than everyone",
+        "This group leaves about as often as everyone"
+    )
+
+// Page 3: call planner.
+// Expected net in the data was worked out at 20% success, after a cost of AED 60 a customer.
+Chosen List Size = SELECTEDVALUE ( list_size[customers], 76 )
+
+Expected Net At Calls =
+VAR N = SELECTEDVALUE ( call_plan[calls], [Chosen List Size] )
+VAR Rate = [Offer Success Rate]
+RETURN
+    SUMX (
+        FILTER ( ALL ( retention_targets ), retention_targets[value_rank] <= N ),
+        ( retention_targets[expected_net_aed] + 60 ) * Rate / 0.2 - 60
+    ) + 0
+
+// What the list would have earned from the customers who really left in October to December.
+// A saved customer is worth 60% margin x 12 months of the fee.
+Tested Net At Calls =
+VAR N = SELECTEDVALUE ( call_plan[calls], [Chosen List Size] )
+VAR Rate = [Offer Success Rate]
+RETURN
+    SUMX (
+        FILTER ( ALL ( retention_targets ), retention_targets[value_rank] <= N ),
+        retention_targets[left_oct_dec] * retention_targets[mrr_aed] * 0.6 * 12 * Rate - 60
+    ) + 0
+
+Your Plan = IF ( SELECTEDVALUE ( call_plan[calls] ) = [Chosen List Size], [Tested Net At Calls] )
+
+Plan Cost AED = [Chosen List Size] * 60
+
+Best List Size =
+VAR Rate = [Offer Success Rate]
+RETURN
+    COUNTROWS (
+        FILTER ( ALL ( retention_targets ), ( retention_targets[expected_net_aed] + 60 ) * Rate / 0.2 > 60 )
+    )
+
+Best List Text = "Best size on paper at this success rate: " & [Best List Size]
+
+Leavers Reached =
+VAR N = [Chosen List Size]
+RETURN CALCULATE ( SUM ( retention_targets[left_oct_dec] ), retention_targets[value_rank] <= N ) + 0
+
+Plan Verdict =
+SWITCH (
+    TRUE (),
+    [Tested Net At Calls] > 0 && [Expected Net At Calls] > 0, "Worth a trial: it paid when tested",
+    [Expected Net At Calls] > 0, "Looks good on paper, but lost money when tested",
+    [Tested Net At Calls] > 0, "Paid when tested, but not expected to",
+    "Do not run it: it loses money"
+)
+
+In List = IF ( MAX ( retention_targets[value_rank] ) <= [Chosen List Size], 1, 0 )
+
+Customer Expected Net = SUMX ( retention_targets, ( retention_targets[expected_net_aed] + 60 ) * [Offer Success Rate] / 0.2 - 60 )
+
+Everyone Text = "Everyone: " & FORMAT ( [Everyone Left Next Month Rate], "0.0%" )
+
+Compared Text = "1.0x means the same as everyone"
+
+Group Text =
+FORMAT ( DIVIDE ( [Active Customers], CALCULATE ( [Active Customers], REMOVEFILTERS ( dim_customer ), REMOVEFILTERS ( mart_customer_month ) ) ), "0%" ) & " of all customers in the year"
+
+Leavers Text =
+FORMAT ( DIVIDE ( [Leavers], CALCULATE ( [Leavers], REMOVEFILTERS ( dim_customer ), REMOVEFILTERS ( mart_customer_month ) ) ), "0%" ) & " of everyone who left"

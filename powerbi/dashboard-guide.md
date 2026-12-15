@@ -1,17 +1,39 @@
-# Build the Power BI dashboard
+# Subscriber Pulse: dashboard guide
 
-The finished dashboard is [telecom_churn.pbix](telecom_churn.pbix). To refresh it on another computer, choose **Transform data > Edit parameters** and set `DataFolder` to your own copy of `powerbi\data`. The steps below rebuild it by hand. They use the CSV files in `powerbi\data`, which running the project creates, and the measures in [measures.dax](measures.dax). All data is simulated.
+Three pages on who leaves and who is worth calling. All data is simulated.
 
-## 1. Load the files
+## Use it
 
-1. Open Power BI Desktop. Choose **Get data > Text/CSV**.
-2. Load these six files from `powerbi\data`: `dim_customer`, `dim_month`, `mart_customer_month`, `mart_monthly_revenue`, `mart_cohort_retention`, `retention_targets`.
-3. Load `strategy_results` as well, for page 2.
-4. Check that `month_start` is a Date and that money columns are numbers.
+1. Download [telecom_churn.pbix](telecom_churn.pbix) and open it in Power BI Desktop (free, Windows). The data is already inside.
+2. Change pages with the menu at the top right. In Power BI Desktop, hold **Ctrl** while you click a menu or clear button. Option boxes need only a plain click.
+3. Click several options in a box to combine them. Click one again to remove it. **Show all quarters** or **Clear all choices** resets the page.
 
-## 2. Connect the tables
+## Pages
 
-In **Model view**, remove any links Power BI guessed, then drag these:
+| Page | Question it answers | What you can click |
+|---|---|---|
+| Revenue | Did new customers replace the revenue that left? | Pick one or more quarters |
+| Who leaves | Which customers leave most often | Filter by contract, payment and emirate |
+| Call planner | Does a retention offer pay for itself? | Pick how many customers to call and how often the offer works. The call list changes with it |
+
+## Check your numbers
+
+With nothing chosen, you should see:
+
+| Number | Should show |
+|---|---|
+| Monthly revenue at the end, AED | 793,325 |
+| Customers leaving each month | 2.6% |
+| Revenue from new customers, AED | 215,084 |
+| Revenue lost, AED | -217,259 |
+| 76 calls at 20%: expected, AED | 912 |
+| 76 calls at 20%: when tested, AED | -3,126 |
+
+## Refresh it on another computer
+
+Choose **Transform data > Edit parameters**, set `DataFolder` to your own copy of `powerbi\data`, then press **Refresh**.
+
+## How it is built
 
 ```mermaid
 flowchart LR
@@ -21,43 +43,5 @@ flowchart LR
     C -- customer_id --> T[retention_targets]
 ```
 
-`mart_cohort_retention` and `strategy_results` stay unconnected.
-
-## 3. Add the measures
-
-Choose **Home > Enter data**, name the empty table `KeyMeasures`, and load it. Power BI does not allow a table called `Measures`. Then add each block from `measures.dax` with **New measure**. Format rates as percentages.
-
-## 4. Page 1: What happened to revenue?
-
-| Visual | Fields | Check against |
-|---|---|---|
-| Card | `Closing MRR AED` | 793,325 |
-| Card | `Monthly Churn Rate` | 2.6% |
-| Card | `New MRR AED` | 215,084 |
-| Card | `Lost MRR AED` | -217,259 |
-| Line chart | `dim_month[month_start]` by `MRR AED` | Ends at 793,325 |
-| Clustered column | `month_start` by `New MRR AED` and `Lost MRR AED` | |
-| Matrix | Rows `signup_month`, columns `months_since_joining`, values `Retention Rate`, with background colour | [Retention picture](../docs/images/cohort_retention.png) |
-| Bar chart | `contract_type` by `Left Next Month Rate` | Monthly is higher |
-
-Title: **New customers almost replaced the revenue lost**
-
-## 5. Page 2: Who should we contact?
-
-| Visual | Fields | Check against |
-|---|---|---|
-| Slicer | `strategy_results[success_rate]`, single select, set to 0.2 | |
-| Bar chart | `strategy` by `Net Value AED` | -3,126, -4,833, -10,963, -13,029 |
-| Card | `Customers To Contact` | 76 |
-| Card | `Contact List Expected Net AED` | 912 |
-| Table | `customer_id`, `plan_name`, `mrr_aed`, `risk`, `expected_net_aed`, filtered to `contact = 1`, sorted by `expected_net_aed` | 76 rows |
-
-Title: **At 20% offer success, no contact list pays for itself**
-
-The table shows the plan for 20% success. The slicer changes the bar chart only, so say so in a small note.
-
-## 6. Finish
-
-- Put "Simulated data, fictional company" on both pages.
-- Use blue for the value list and grey for the rest.
-- Save as `powerbi\telecom_churn.pbix`, then take screenshots from the finished report.
+- "Expected" uses the model's risk score. "When tested" uses who really left in the test month.
+- All measures are in [measures.dax](measures.dax). The list sizes and success rates are small tables stored inside the dashboard file.

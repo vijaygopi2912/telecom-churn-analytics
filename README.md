@@ -31,11 +31,19 @@ With both lists at 333 customers, value beats risk alone by AED 6,130 (95% range
 
 ## Dashboard
 
-Two pages in Power BI: [powerbi/telecom_churn.pbix](powerbi/telecom_churn.pbix). All data is simulated.
+Three pages in Power BI: [powerbi/telecom_churn.pbix](powerbi/telecom_churn.pbix). All data is simulated. How to use it: [dashboard guide](powerbi/dashboard-guide.md).
 
-![Dashboard page 1: what happened to revenue](docs/images/powerbi_page1.png)
+**Revenue.** Did new customers replace the revenue that left? Pick one or more quarters.
 
-![Dashboard page 2: who should we contact](docs/images/powerbi_page2.png)
+![Revenue page](docs/images/powerbi_page1.png)
+
+**Who leaves.** Which customers leave most often. Filter by contract, payment and emirate.
+
+![Who leaves page](docs/images/powerbi_page2.png)
+
+**Call planner.** Does a retention offer pay for itself? Pick how many customers to call and how often the offer works. The call list changes with it.
+
+![Call planner page](docs/images/powerbi_page3.png)
 
 ## Assumptions
 
@@ -88,7 +96,7 @@ On Mac or Linux, use `.venv/bin/python`. The last command simulates the data, bu
 | [docs/project-manual.md](docs/project-manual.md) | The project in pictures. Start here |
 | [docs/business-summary.md](docs/business-summary.md) | One page for a manager |
 | [outputs/retention_budget_what_if.xlsx](outputs/retention_budget_what_if.xlsx) | Change the budget, cost or success rate and see the result |
-| [powerbi/dashboard-guide.md](powerbi/dashboard-guide.md) | Steps to rebuild the two-page dashboard |
+| [powerbi/dashboard-guide.md](powerbi/dashboard-guide.md) | How to use and refresh the dashboard |
 | [snowflake/setup-guide.md](snowflake/setup-guide.md) | How to run the SQL on Snowflake. Not yet run there |
 
 ## Limits
