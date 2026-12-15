@@ -1,6 +1,6 @@
 # Build the Power BI dashboard
 
-The finished dashboard is [telecom_churn.pbix](telecom_churn.pbix). To refresh it on another computer, choose **Transform data > Edit parameters** and set `DataFolder` to your own copy of `powerbi\data`. The steps below rebuild it by hand. They use the CSV files in [data](data) and the measures in [measures.dax](measures.dax). All data is simulated.
+The finished dashboard is [telecom_churn.pbix](telecom_churn.pbix). To refresh it on another computer, choose **Transform data > Edit parameters** and set `DataFolder` to your own copy of `powerbi\data`. The steps below rebuild it by hand. They use the CSV files in `powerbi\data`, which running the project creates, and the measures in [measures.dax](measures.dax). All data is simulated.
 
 ## 1. Load the files
 

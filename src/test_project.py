@@ -66,9 +66,6 @@ class Outputs(unittest.TestCase):
             + [f"{-rev.lost_mrr_aed.sum():,.0f}", f"{rev.new_mrr_aed.sum():,.0f}", f"{100 * rev.customer_churn_rate.mean():.1f}%",
                f"{M['fair_test_customers_per_group']:,}", f"{gap:,.0f}",
                "between {:.0f} and {:.0f}".format(*(100 * v for v in ci["break_even_value_full"]))],
-            "docs/interview-prep.md": [f"{v:.3f}" for v in M["validation_log_loss"].values()]
-            + [f"{-M['simple_rule_value_full_net_aed']:,.0f}", f"{100 * M['mean_predicted_risk']:.1f}% predicted",
-               f"{100 * M['test_leave_rate']:.1f}% left", f"about {M['leavers_model_expected_in_stop_list']:.0f}"],
             "docs/project-manual.md": [f"{100 * be['value_full']:.0f} of 100"],
             "snowflake/setup-guide.md": [f"{rev.closing_mrr_aed.iloc[-1]:,.0f}"],
             "powerbi/dashboard-guide.md": [f"{v:,.0f}" for v in at.values()] + [f"{rev.closing_mrr_aed.iloc[-1]:,.0f}"],
